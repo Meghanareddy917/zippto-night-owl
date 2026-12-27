@@ -154,4 +154,8 @@ The script generates analysis outputs in the `final_analysis_outputs` folder.
 - [Final Business Analysis Report](https://docs.google.com/document/d/1-5hF-FNdCxDsdMbVpzVK7hcJsZQaj3zXu4TBSX8Obfo/edit?usp=sharing)
 - [CFO Recommendation Memo](https://docs.google.com/document/d/1h9l3mGqB5zpguIpsY5h5W1BLXbAkOEepvuWRKIEC4E4/edit?usp=sharing)
 
-[View / Download Zippto Night Owl Power BI Dashboard](https://drive.google.com/file/d/15ztCgDgPq8JIhLTjLKM4V9ZA1lhcn5Io/view?usp=sharing)
+## Interactive Dashboard
+
+**Live Dashboard:** [Open Zippto Night Owl](https://zippto-night-owl-2jfxezz925vp3kpceeloal.streamlit.app/)
+
+**Power BI File:** [Download PBIX](https://drive.google.com/file/d/15ztCgDgPq8JIhLTjLKM4V9ZA1lhcn5Io/view?usp=sharing)
