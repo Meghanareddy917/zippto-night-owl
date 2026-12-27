@@ -146,3 +146,7 @@ The script generates analysis outputs in the `final_analysis_outputs` folder.
 ## Author
 
 **Bethi Meghana Reddy**
+
+## Power BI Dashboard
+
+[View / Download Zippto Night Owl Power BI Dashboard](https://drive.google.com/file/d/15ztCgDgPq8JIhLTjLKM4V9ZA1lhcn5Io/view?usp=sharing)
