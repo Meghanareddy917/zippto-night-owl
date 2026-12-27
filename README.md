@@ -1,68 +1,148 @@
-# Zippto Night Owl 🌙
-### Data Analytics | Profitability Analysis | Experiment Evaluation
 
-## Project Overview
-Zippto is a 10-minute grocery delivery platform that launched midnight-to-4 AM delivery across four cities.
+# 🌙 Zippto Night Owl
+### Night-Time Profitability Analysis & Free Delivery Experiment Evaluation
 
-This project investigates whether late-night orders generate profits or losses and evaluates the impact of a free-delivery experiment.
+**Track:** Data Analyst | **Tools:** Python, Pandas, NumPy, SciPy, Power BI, DAX
 
-## Business Objectives
-- Analyse night versus day order performance.
-- Evaluate city-level net GMV and profitability.
-- Investigate customer repeat behaviour.
-- Assess delivery performance and refund rates.
-- Measure the impact of free delivery using experiment analysis.
-- Provide data-driven recommendations for business decisions.
+## 1. Project Overview
 
-## Tools and Technologies
+Zippto is a 10-minute grocery delivery platform that introduced midnight-to-4 AM delivery across four cities.
+
+This project evaluates whether night-time operations are financially sustainable and measures the impact of a Free Delivery experiment on night-order frequency.
+
+The analysis covers data cleaning, business KPI analysis, unit economics, customer behaviour, experiment evaluation, and business recommendations.
+
+## 2. Business Questions
+
+The analysis addresses 12 business questions:
+
+- Delivered orders after cleaning
+- City with the highest net GMV
+- Night-time order share
+- Night vs. day average order value
+- Night vs. day on-time delivery
+- Night vs. day contribution profitability
+- City with the weakest night contribution
+- Night customer repeat rate
+- Night vs. day refund rate
+- Duplicate records removed
+- Raw UTC-stamped timestamps
+- Free Delivery experiment lift
+
+## 3. Tools & Technologies
+
 - Python
-- Pandas
-- Data Cleaning and Transformation
-- Statistical Analysis
-- Power BI
-- DAX
-- Data Visualization
+- Pandas and NumPy
+- SciPy statistical testing
+- Power BI and DAX
+- Data cleaning and transformation
+- KPI analysis and visualization
+- Experiment analysis and business reporting
 
-## Project Structure
+## 4. Key Findings
 
-- `final_master_analysis.py` — Main Python analysis script.
-- `final_answers_all_12_questions.csv` — Answers to the 12 business questions.
-- `experiment_group_summary.csv` — Experiment group summary.
-- `experiment_lift_result.csv` — Experiment lift results.
-- `corrected_city_night_contribution.csv` — City-level night profitability.
-- `corrected_night_day_contribution.csv` — Night versus day contribution.
-- `q2_city_net_gmv.csv` — City-level net GMV.
-- `q8_night_customer_frequency.csv` — Night customer frequency analysis.
+| Metric | Result |
+|---|---:|
+| Cleaned delivered orders | 316,981 |
+| Duplicate rows removed | 3,702 |
+| Night order share | 16.89% |
+| Night repeat customer rate | 85.72% |
+| Night contribution per order | -₹25.62 |
+| Day contribution per order | ₹94.88 |
+| Free Delivery experiment lift | +14.85% |
 
-## Key Findings
+### City-Level Night Profitability
 
-- Total delivered orders after cleaning: 316,981.
-- Duplicate order rows removed: 3,702.
-- Night order share: 16.89%.
-- Night repeat rate: 85.72%.
-- Night contribution per order: -₹25.62.
-- Day contribution per order: ₹94.88.
-- Free-delivery experiment showed a positive night-order frequency lift.
+| City | Contribution per Night Order |
+|---|---:|
+| Hyderabad | -₹56.49 |
+| Gurugram | -₹55.24 |
+| Mumbai | -₹13.36 |
+| Bengaluru | -₹5.61 |
 
-## Experiment Analysis
+## 5. Experiment Analysis
 
-| Experiment Group | Assigned Users | Average Night Orders per User |
+The Free Delivery experiment compared control and treatment groups using average delivered night orders per assigned user.
+
+| Metric | Control | Free Delivery |
 |---|---:|---:|
-| Control | 20,902 | 0.650129 |
-| Free Delivery | 21,098 | 0.746706 |
+| Assigned users | 20,902 | 21,098 |
+| Average night orders per user | 0.650129 | 0.746706 |
 
-The experiment was evaluated using statistical significance testing and a 95% confidence interval.
+The treatment group recorded a **14.85% relative lift** in average night orders per assigned user.
 
-## Business Recommendation
+Welch's t-test indicated statistical significance (p < 0.001).
 
-Investigate night-time operating costs, particularly in weaker-performing cities. Evaluate the long-term economics of free delivery through controlled experiments before scaling.
+However, increased order frequency alone does not establish improved profitability. Incremental contribution and delivery costs should be evaluated before scaling.
 
-## Deliverables
+## 6. Business Recommendation
 
-- Interactive Power BI dashboard
-- Python analysis
+**Improve Night Economics Before Scaling.**
+
+- Investigate rider utilization and delivery costs.
+- Review night-store operating costs.
+- Prioritize Hyderabad and Gurugram for operational improvement.
+- Continue controlled Free Delivery experiments.
+- Monitor contribution per delivered order as a key profitability guardrail.
+
+## 7. Methodology
+
+- Night period: 00:00 inclusive to 04:00 exclusive, IST.
+- Day period: all other hours.
+- Test orders excluded.
+- Refund records linked to original orders.
+- Refund classification based on original order timestamp.
+- Experiment outcome: delivered night orders per assigned user, including users with zero orders.
+- Contribution calculated using gross margin, discounts, delivery fees, rider costs, packaging costs, refund adjustments, and allocated night-store fixed costs.
+
+## 8. Repository Structure
+
+- `final_master_analysis.py` — Main analysis script.
+- `requirements.txt` — Python dependencies.
+- `final_answers_all_12_questions.csv` — Business question answers.
+- `experiment_group_summary.csv` — Experiment summary.
+- `experiment_lift_result.csv` — Experiment lift results.
+- `corrected_city_night_contribution.csv` — City-level night contribution.
+- `corrected_night_day_contribution.csv` — Night vs. day contribution.
+- `q2_city_net_gmv.csv` — City-level net GMV.
+- `q8_night_customer_frequency.csv` — Night customer frequency.
+
+## 9. Running the Analysis
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Place the required source files in the same directory as `final_master_analysis.py`:
+
+- `cleaned_orders_stage1.csv`
+- `orders.csv`
+- `stores.csv`
+- `experiment_assignment.csv`
+- `cost_rider_by_hour.csv`
+- `cost_sheet.json`
+
+Run:
+
+```bash
+python final_master_analysis.py
+```
+
+The script generates analysis outputs in the `final_analysis_outputs` folder.
+
+**Note:** The source data files are not currently included in this repository. The script requires access to those files before it can be reproduced from a fresh clone.
+
+## 10. Deliverables
+
+- Python analysis script
+- Business question answer sheets
+- Experiment analysis outputs
+- Power BI dashboard
 - Business analysis report
 - CFO recommendation memo
 
 ## Author
-Bethi Meghana Reddy
+
+**Bethi Meghana Reddy**
