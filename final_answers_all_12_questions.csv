@@ -1,0 +1,17 @@
+question,metric,answer,unit
+Q1,Delivered orders after cleaning,316981,orders
+Q2,Highest net GMV city since launch,Bengaluru,city
+Q3,Night order share since launch,16.890390615106547,%
+Q4,Night AOV,475.07597246361996,INR
+Q4,Day AOV,575.3007707278556,INR
+Q5,Night on-time rate,80.31216985311659,%
+Q5,Day on-time rate,66.58401612378188,%
+Q6,Night contribution per delivered order,-25.617457356098562,INR
+Q6,Day contribution per delivered order,94.88292634312904,INR
+Q7,Worst night contribution city,Hyderabad,city
+Q8,Night repeat customer rate,85.71587867975022,%
+Q9,Night refund rate,2.718752410706824,%
+Q9,Day refund rate,1.8103980846462961,%
+Q10,Duplicate order rows removed,3702,rows
+Q11,Raw UTC-stamped timestamp rows,102224,rows
+Q12,Free delivery experiment lift,14.85499781894516,%
